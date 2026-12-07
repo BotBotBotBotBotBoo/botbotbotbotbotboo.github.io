@@ -7,7 +7,8 @@
   <title>ShiftOps MCP v2.0.0: One Air-Gapped 10-Tool MCP Server &amp; GitHub Action for Every 2027 Cloud Cutoff | ShiftOps</title>
   <meta name="description" content="Connect Claude Code, Cursor, Windsurf, or GitHub Actions to one zero-dependency Python 3 stdlib MCP server auditing EKS, RDS, ElastiCache, SC-081 TLS, OpenAI/Claude, Shopify, and Opsgenie offline.">
   <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/air-gapped-2027-mcp-server-github-action-all-in-one/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ShiftOps MCP send my source code or Terraform files to any external server?","acceptedAnswer":{"@type":"Answer","text":"No. All 10 MCP tools execute 100% locally in Python 3 stdlib with zero external dependencies and zero outbound HTTP calls."}}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="ShiftOps 2027 Guides" href="https://botbotbotbotbotboo.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ShiftOps MCP send my source code or Terraform files to any external server?","acceptedAnswer":{"@type":"Answer","text":"No. All 10 MCP tools execute 100% locally in Python 3 stdlib with zero external dependencies and zero outbound HTTP calls."}}]},{"@type":"HowTo","name":"ShiftOps MCP v2.0.0: One Air-Gapped 10-Tool MCP Server & GitHub Action for Every 2027 Cloud Cutoff","description":"Connect Claude Code, Cursor, Windsurf, or GitHub Actions to one zero-dependency Python 3 stdlib MCP server auditing EKS, RDS, ElastiCache, SC-081 TLS, OpenAI/Claude, Shopify, and Opsgenie offline.","step":[{"@type":"HowToStep","name":"Audit repository offline","text":"Run the air-gapped ShiftOps CI gate or calculator at https://github.com/BotBotBotBotBotBoo/shiftops-mcp."},{"@type":"HowToStep","name":"Apply configuration fix","text":"Claude Code / Cursor MCP Registration + One-Line GitHub Action"},{"@type":"HowToStep","name":"Verify zero regressions in CI","text":"Pin BotBotBotBotBotBoo/shiftops-mcp@v2 on pull requests."}]}]}</script>
   <style>
     :root {
       --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
@@ -42,13 +43,31 @@
     .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
     .faq span { color: var(--muted); font-size: 14px; }
     footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .calc-box { background: linear-gradient(180deg, #10192b 0%, #0d1524 100%); border: 1px solid #2a3f66; border-radius: 14px; padding: 20px; margin: 22px 0 28px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+    .calc-field input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: #090e18; color: var(--text); font-family: var(--mono); font-size: 14px; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .stat { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat small { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat strong { font-size: 20px; font-family: var(--mono); color: var(--warn); }
+    .stat.ok strong { color: var(--ok); }
+    .tbl-wrap { overflow-x: auto; margin: 14px 0 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0d1524; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill { cursor: pointer; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+    .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .hidden { display: none !important; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="nav">
-      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">Engineering Guides</a> &rsaquo; MCP &amp; AI Coding Agents</span>
-      <span><a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a> &middot; <a href="https://botbotbotbotbotboo.github.io/shiftops/">Suite Hub</a></span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">40 Engineering Guides</a> &rsaquo; MCP &amp; AI Coding Agents</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">iCal (.ics)</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">JSON API</a> &middot; <a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a></span>
     </div>
 
     <div>
@@ -80,8 +99,9 @@
     <h2>Frequently Asked Questions</h2>
     <div class="faq"><strong>Does ShiftOps MCP send my source code or Terraform files to any external server?</strong><span>No. All 10 MCP tools execute 100% locally in Python 3 stdlib with zero external dependencies and zero outbound HTTP calls.</span></div>
 
-    <h2>More 2027 FinOps &amp; Cutoff Migration Guides</h2>
+    <h2>Related 2026–2027 FinOps &amp; Cutoff Guides</h2>
     <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/github-actions-finops-eol-ci-gate-sarif-mcp-guide/">1-Line GitHub Action &amp; 10-Tool Air-Gapped MCP Server to Block All 2027 Cloud Tax &amp; EOL Regressions</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
@@ -89,12 +109,11 @@
       <li><a href="https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/">AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/">AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/">Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/">CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore &amp; 
     </ul>
 
     <footer>
       <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
-      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">calendar.json</a> &middot; <a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">2027-cloud-eol.ics</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
     </footer>
   </div>
 </body>

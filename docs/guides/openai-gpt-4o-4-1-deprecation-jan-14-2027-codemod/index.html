@@ -7,7 +7,8 @@
   <title>OpenAI GPT-4o &amp; GPT-4.1 Shutdown (January 14, 2027): Offline Scanner &amp; gpt-6-luna Parameter Trap Guide | ShiftOps</title>
   <meta name="description" content="Scan Python, TypeScript, .env, and n8n JSONs for OpenAI gpt-4o, gpt-4.1, and ft:* fine-tunes before the January 14, 2027 shutdown and catch breaking gpt-6-luna temperature/tools/max_tokens errors.">
   <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which OpenAI parameters break when migrating from gpt-4o to gpt-6-luna?","acceptedAnswer":{"@type":"Answer","text":"Legacy max_tokens (replace with max_completion_tokens), custom temperature/top_p on reasoning modes, and deprecated functions/function_call schemas trigger 400 errors."}}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="ShiftOps 2027 Guides" href="https://botbotbotbotbotboo.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which OpenAI parameters break when migrating from gpt-4o to gpt-6-luna?","acceptedAnswer":{"@type":"Answer","text":"Legacy max_tokens (replace with max_completion_tokens), custom temperature/top_p on reasoning modes, and deprecated functions/function_call schemas trigger 400 errors."}}]},{"@type":"HowTo","name":"OpenAI GPT-4o & GPT-4.1 Shutdown (January 14, 2027): Offline Scanner & gpt-6-luna Parameter Trap Guide","description":"Scan Python, TypeScript, .env, and n8n JSONs for OpenAI gpt-4o, gpt-4.1, and ft:* fine-tunes before the January 14, 2027 shutdown and catch breaking gpt-6-luna temperature/tools/max_tokens errors.","step":[{"@type":"HowToStep","name":"Audit repository offline","text":"Run the air-gapped ShiftOps CI gate or calculator at https://botbotbotbotbotboo.github.io/llm-deprecation-guard/."},{"@type":"HowToStep","name":"Apply configuration fix","text":"Audit Repositories & n8n Workflows Offline in CI"},{"@type":"HowToStep","name":"Verify zero regressions in CI","text":"Pin BotBotBotBotBotBoo/shiftops-mcp@v2 on pull requests."}]}]}</script>
   <style>
     :root {
       --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
@@ -42,13 +43,31 @@
     .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
     .faq span { color: var(--muted); font-size: 14px; }
     footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .calc-box { background: linear-gradient(180deg, #10192b 0%, #0d1524 100%); border: 1px solid #2a3f66; border-radius: 14px; padding: 20px; margin: 22px 0 28px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+    .calc-field input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: #090e18; color: var(--text); font-family: var(--mono); font-size: 14px; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .stat { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat small { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat strong { font-size: 20px; font-family: var(--mono); color: var(--warn); }
+    .stat.ok strong { color: var(--ok); }
+    .tbl-wrap { overflow-x: auto; margin: 14px 0 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0d1524; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill { cursor: pointer; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+    .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .hidden { display: none !important; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="nav">
-      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">Engineering Guides</a> &rsaquo; AI &amp; LLM Migration</span>
-      <span><a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a> &middot; <a href="https://botbotbotbotbotboo.github.io/shiftops/">Suite Hub</a></span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">40 Engineering Guides</a> &rsaquo; AI &amp; LLM Migration</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">iCal (.ics)</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">JSON API</a> &middot; <a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a></span>
     </div>
 
     <div>
@@ -73,21 +92,21 @@
     <h2>Frequently Asked Questions</h2>
     <div class="faq"><strong>Which OpenAI parameters break when migrating from gpt-4o to gpt-6-luna?</strong><span>Legacy max_tokens (replace with max_completion_tokens), custom temperature/top_p on reasoning modes, and deprecated functions/function_call schemas trigger 400 errors.</span></div>
 
-    <h2>More 2027 FinOps &amp; Cutoff Migration Guides</h2>
+    <h2>Related 2026–2027 FinOps &amp; Cutoff Guides</h2>
     <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/">Anthropic Claude Opus 4.5 (Jan 22, 2027) &amp; Amazon Bedrock Claude 4.1/4.5 (Jan 8, 2027) Retirement Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-opus-4-1-jan-8-2027-eol-fix/">Amazon Bedrock Claude Opus 4.1 EOL (Jan 8, 2027): Fix anthropic.claude-opus-4-1-20250805-v1:0 Before Outage</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-sonnet-4-5-extended-access-billing/">Amazon Bedrock Claude Sonnet 4.5 Extended Access Pricing (Jan 8, 2027): Avoid Silent Token Markup</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-ft-gpt-4o-fine-tuned-model-deprecation-2027/">OpenAI Fine-Tuned ft:gpt-4o-* Model Deprecation 2027: Repo Audit &amp; Re-Tuning Migration Checklist</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-assistants-api-to-responses-api-migration-2027/">Migrating OpenAI Assistants API (beta.threads) to Responses API: 2027 Codebase Audit Guide</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
       <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/">Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/">AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/">AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/">Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages</a></li>
-      <li><a href="https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/">CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore &amp; 
     </ul>
 
     <footer>
       <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
-      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">calendar.json</a> &middot; <a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">2027-cloud-eol.ics</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
     </footer>
   </div>
 </body>

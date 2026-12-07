@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-ancestors 'none';">
+  <title>OpenAI Fine-Tuned ft:gpt-4o-* Model Deprecation 2027: Repo Audit &amp; Re-Tuning Migration Checklist | ShiftOps</title>
+  <meta name="description" content="Hardcoded ft:gpt-4o-* and legacy gpt-4o-mini snapshots break when base snapshots retire. Scan repositories offline and migrate fine-tuned inference routes cleanly.">
+  <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/openai-ft-gpt-4o-fine-tuned-model-deprecation-2027/">
+  <link rel="alternate" type="application/atom+xml" title="ShiftOps 2027 Guides" href="https://botbotbotbotbotboo.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do fine-tuned ft:gpt-4o models retire with their base snapshot?","acceptedAnswer":{"@type":"Answer","text":"Yes \u2014 OpenAI announces fine-tuning and inference retirement dates tied to base model snapshots; keep your training JSONL archived for fast re-tuning."}},{"@type":"Question","name":"Should we switch max_tokens to max_completion_tokens during migration?","acceptedAnswer":{"@type":"Answer","text":"Yes \u2014 newer OpenAI reasoning and flagship models require max_completion_tokens instead of legacy max_tokens."}},{"@type":"Question","name":"Does ModelShift Pro rewrite max_tokens automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes \u2014 ModelShift Pro includes deterministic codemod patches with dry-run diffs."}}]},{"@type":"HowTo","name":"OpenAI Fine-Tuned ft:gpt-4o-* Model Deprecation 2027: Repo Audit & Re-Tuning Migration Checklist","description":"Hardcoded ft:gpt-4o-* and legacy gpt-4o-mini snapshots break when base snapshots retire. Scan repositories offline and migrate fine-tuned inference routes cleanly.","step":[{"@type":"HowToStep","name":"Audit repository offline","text":"Run the air-gapped ShiftOps CI gate or calculator at https://botbotbotbotbotboo.github.io/llm-deprecation-guard/."},{"@type":"HowToStep","name":"Apply configuration fix","text":"Flag Buried ft:gpt-4o-* & Deprecated Snapshots Across Your Monorepo"},{"@type":"HowToStep","name":"Verify zero regressions in CI","text":"Pin BotBotBotBotBotBoo/shiftops-mcp@v2 on pull requests."}]}]}</script>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --danger: #f87171;
+      --warn: #fbbf24; --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.62; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--warn); margin-right: 6px; margin-bottom: 8px; }
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,0.4); }
+    h1 { margin: 8px 0 12px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 26px 0 10px; font-size: 20px; }
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 860px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0 28px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    pre { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; color: #cfe8ff; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .btn { display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); text-decoration: none; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.green { background: #059669; border-color: #34d399; color: #fff; }
+    .btn.gold { background: #b45309; border-color: #fbbf24; color: #fff; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .faq { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .faq span { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .calc-box { background: linear-gradient(180deg, #10192b 0%, #0d1524 100%); border: 1px solid #2a3f66; border-radius: 14px; padding: 20px; margin: 22px 0 28px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+    .calc-field input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: #090e18; color: var(--text); font-family: var(--mono); font-size: 14px; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .stat { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat small { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat strong { font-size: 20px; font-family: var(--mono); color: var(--warn); }
+    .stat.ok strong { color: var(--ok); }
+    .tbl-wrap { overflow-x: auto; margin: 14px 0 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0d1524; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill { cursor: pointer; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+    .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">40 Engineering Guides</a> &rsaquo; AI &amp; LLM Migration</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">iCal (.ics)</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">JSON API</a> &middot; <a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a></span>
+    </div>
+
+    <div>
+      <span class="badge">Jan 2027 Snapshot Cutoffs · Hardcoded ft: Model Risk</span>
+      <span class="badge ok">100% Air-Gapped &middot; Zero Cloud Credentials</span>
+    </div>
+    <h1>OpenAI Fine-Tuned ft:gpt-4o-* Model Deprecation 2027: Repo Audit &amp; Re-Tuning Migration Checklist</h1>
+    <p class="lead">Fine-tuned model strings (ft:gpt-4o-2024-08-06:org:suffix:id) are frequently buried inside environment templates, Helm charts, and worker configs. When the underlying base snapshot retires, inference endpoints return 404 model_not_found unless re-tuned onto a supported base model.</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="https://botbotbotbotbotboo.github.io/llm-deprecation-guard/">Scan Repo for Legacy OpenAI Models &rarr;</a>
+      <a class="btn green" href="https://buy.polar.sh/polar_cl_ECYcIVD3nzp8q803kVxFkpCqoeNr5yxdVdVJ84D79yx" target="_blank" rel="noopener">Get ModelShift Pro CLI ($49 — Auto-Codemod)</a>
+      <a class="btn gold" href="https://buy.polar.sh/polar_cl_XtYneJsYOTmSLEGjcamngFrqgPRouScVEtR9V3XGe9j" target="_blank" rel="noopener">Or Get 2027 API Bundle ($149)</a>
+    </div>
+
+    <h2>Flag Buried ft:gpt-4o-* &amp; Deprecated Snapshots Across Your Monorepo</h2>
+    <pre># Air-gapped CI check across Python/TS/YAML/Terraform:
+- uses: BotBotBotBotBotBoo/llm-deprecation-guard@v1</pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq"><strong>Do fine-tuned ft:gpt-4o models retire with their base snapshot?</strong><span>Yes — OpenAI announces fine-tuning and inference retirement dates tied to base model snapshots; keep your training JSONL archived for fast re-tuning.</span></div>
+    <div class="faq"><strong>Should we switch max_tokens to max_completion_tokens during migration?</strong><span>Yes — newer OpenAI reasoning and flagship models require max_completion_tokens instead of legacy max_tokens.</span></div>
+    <div class="faq"><strong>Does ModelShift Pro rewrite max_tokens automatically?</strong><span>Yes — ModelShift Pro includes deterministic codemod patches with dry-run diffs.</span></div>
+
+    <h2>Related 2026–2027 FinOps &amp; Cutoff Guides</h2>
+    <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/">OpenAI GPT-4o &amp; GPT-4.1 Shutdown (January 14, 2027): Offline Scanner &amp; gpt-6-luna Parameter Trap Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/">Anthropic Claude Opus 4.5 (Jan 22, 2027) &amp; Amazon Bedrock Claude 4.1/4.5 (Jan 8, 2027) Retirement Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-opus-4-1-jan-8-2027-eol-fix/">Amazon Bedrock Claude Opus 4.1 EOL (Jan 8, 2027): Fix anthropic.claude-opus-4-1-20250805-v1:0 Before Outage</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-sonnet-4-5-extended-access-billing/">Amazon Bedrock Claude Sonnet 4.5 Extended Access Pricing (Jan 8, 2027): Avoid Silent Token Markup</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-assistants-api-to-responses-api-migration-2027/">Migrating OpenAI Assistants API (beta.threads) to Responses API: 2027 Codebase Audit Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
+    </ul>
+
+    <footer>
+      <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">calendar.json</a> &middot; <a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">2027-cloud-eol.ics</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+    </footer>
+  </div>
+</body>
+</html>

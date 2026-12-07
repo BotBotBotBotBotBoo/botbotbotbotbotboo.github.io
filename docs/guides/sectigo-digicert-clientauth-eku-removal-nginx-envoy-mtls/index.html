@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-ancestors 'none';">
+  <title>Fixing SSL_ERROR_INADEQUATE_CERT_TYPE &amp; Public CA clientAuth EKU Removal in Nginx, Envoy &amp; AWS ALB | ShiftOps</title>
+  <meta name="description" content="Public CAs (DigiCert, Sectigo, Let&#x27;s Encrypt) are removing clientAuth EKU from public TLS certificates under Chrome Root Program rules. Fix mTLS outages in Nginx, Envoy, and Istio.">
+  <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/sectigo-digicert-clientauth-eku-removal-nginx-envoy-mtls/">
+  <link rel="alternate" type="application/atom+xml" title="ShiftOps 2027 Guides" href="https://botbotbotbotbotboo.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do public TLS certificates fail mTLS authentication now?","acceptedAnswer":{"@type":"Answer","text":"Google Chrome Root Program policy prohibits public CAs from issuing combined serverAuth + clientAuth leaf certificates from public server hierarchies."}},{"@type":"Question","name":"Does this affect normal HTTPS browser traffic?","acceptedAnswer":{"@type":"Answer","text":"No \u2014 browsers only check serverAuth. It breaks B2B webhooks, Kafka, gRPC, Nginx proxy_ssl_certificate, and Envoy mTLS clients reusing public certs."}},{"@type":"Question","name":"How does CertShift detect risky mTLS configurations?","acceptedAnswer":{"@type":"Answer","text":"CertShift scans Kubernetes cert-manager manifests, Nginx/Envoy configs, and Terraform ACM/TLS blocks offline with zero private key access."}}]},{"@type":"HowTo","name":"Fixing SSL_ERROR_INADEQUATE_CERT_TYPE & Public CA clientAuth EKU Removal in Nginx, Envoy & AWS ALB","description":"Public CAs (DigiCert, Sectigo, Let's Encrypt) are removing clientAuth EKU from public TLS certificates under Chrome Root Program rules. Fix mTLS outages in Nginx, Envoy, and Istio.","step":[{"@type":"HowToStep","name":"Audit repository offline","text":"Run the air-gapped ShiftOps CI gate or calculator at https://botbotbotbotbotboo.github.io/tls-100day-mtls-guard/."},{"@type":"HowToStep","name":"Apply configuration fix","text":"Audit Nginx, Envoy, Istio & cert-manager mTLS Configs Offline"},{"@type":"HowToStep","name":"Verify zero regressions in CI","text":"Pin BotBotBotBotBotBoo/shiftops-mcp@v2 on pull requests."}]}]}</script>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --danger: #f87171;
+      --warn: #fbbf24; --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.62; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--warn); margin-right: 6px; margin-bottom: 8px; }
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,0.4); }
+    h1 { margin: 8px 0 12px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 26px 0 10px; font-size: 20px; }
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 860px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0 28px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    pre { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; color: #cfe8ff; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .btn { display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); text-decoration: none; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.green { background: #059669; border-color: #34d399; color: #fff; }
+    .btn.gold { background: #b45309; border-color: #fbbf24; color: #fff; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .faq { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .faq span { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .calc-box { background: linear-gradient(180deg, #10192b 0%, #0d1524 100%); border: 1px solid #2a3f66; border-radius: 14px; padding: 20px; margin: 22px 0 28px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+    .calc-field input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: #090e18; color: var(--text); font-family: var(--mono); font-size: 14px; }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .stat { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat small { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat strong { font-size: 20px; font-family: var(--mono); color: var(--warn); }
+    .stat.ok strong { color: var(--ok); }
+    .tbl-wrap { overflow-x: auto; margin: 14px 0 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0d1524; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill { cursor: pointer; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+    .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">40 Engineering Guides</a> &rsaquo; TLS &amp; PKI Security</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">iCal (.ics)</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">JSON API</a> &middot; <a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a></span>
+    </div>
+
+    <div>
+      <span class="badge">Active Rollout -&gt; 2027-03-15 · mTLS Outage Prevention</span>
+      <span class="badge ok">100% Air-Gapped &middot; Zero Cloud Credentials</span>
+    </div>
+    <h1>Fixing SSL_ERROR_INADEQUATE_CERT_TYPE &amp; Public CA clientAuth EKU Removal in Nginx, Envoy &amp; AWS ALB</h1>
+    <p class="lead">When public CAs strip id-kp-clientAuth (1.3.6.1.5.5.7.3.2) from publicly trusted server certificates, any service-to-service mTLS client reusing a public cert breaks immediately with SSL_ERROR_INADEQUATE_CERT_TYPE or x509: certificate specifies an incompatible key usage. Separate clientAuth onto a private CA (AWS PCA, cert-manager CA Issuer, or Vault PKI).</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="https://botbotbotbotbotboo.github.io/tls-100day-mtls-guard/">Audit mTLS &amp; 100-Day TLS Configs Offline &rarr;</a>
+      <a class="btn green" href="https://buy.polar.sh/polar_cl_OLUN2owze5Ns89m0Aso4IZ5C0yoMAt3EARye41mRrFS" target="_blank" rel="noopener">Get CertShift Pro CLI ($29 — Private CA Plan)</a>
+      <a class="btn gold" href="https://buy.polar.sh/polar_cl_RxlwymhWcuNVPvUFFPl3j3KDgv4YbfYjD0fkq1h46jU" target="_blank" rel="noopener">Or Get ShiftOps Complete 7-Tool Suite ($199)</a>
+    </div>
+
+    <h2>Audit Nginx, Envoy, Istio &amp; cert-manager mTLS Configs Offline</h2>
+    <pre># cert-manager: route clientAuth certs to a Private CA Issuer
+spec:
+  usages:
+    - client auth
+  issuerRef:
+    name: internal-private-ca-issuer
+    kind: ClusterIssuer
+
+# Free CI Gate:
+# - uses: BotBotBotBotBotBoo/tls-100day-mtls-guard@v1</pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq"><strong>Why do public TLS certificates fail mTLS authentication now?</strong><span>Google Chrome Root Program policy prohibits public CAs from issuing combined serverAuth + clientAuth leaf certificates from public server hierarchies.</span></div>
+    <div class="faq"><strong>Does this affect normal HTTPS browser traffic?</strong><span>No — browsers only check serverAuth. It breaks B2B webhooks, Kafka, gRPC, Nginx proxy_ssl_certificate, and Envoy mTLS clients reusing public certs.</span></div>
+    <div class="faq"><strong>How does CertShift detect risky mTLS configurations?</strong><span>CertShift scans Kubernetes cert-manager manifests, Nginx/Envoy configs, and Terraform ACM/TLS blocks offline with zero private key access.</span></div>
+
+    <h2>Related 2026–2027 FinOps &amp; Cutoff Guides</h2>
+    <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/">Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/">Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/">AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/">AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/">CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore &amp; DNS-01 Storms</a></li>
+    </ul>
+
+    <footer>
+      <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/calendar.json">calendar.json</a> &middot; <a href="https://botbotbotbotbotboo.github.io/2027-cloud-eol.ics">2027-cloud-eol.ics</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+    </footer>
+  </div>
+</body>
+</html>

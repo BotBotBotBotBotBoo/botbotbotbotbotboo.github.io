@@ -1,0 +1,206 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShiftOps//2027 Cloud EOL Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2026-2027 Cloud Extended Support & API Cutoffs (ShiftOps)
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:aws-rds-mysql-5-7-year3@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+SUMMARY:[AWS] AWS RDS MySQL 5.7 Year 3 Extended Support Active ($1,752/vCPU/yr)
+DESCRIPTION:Provider: AWS\nImpact: $0.20/vCPU-hr ($1,752/vCPU/yr, Multi-AZ 2x); end of Extended Support Feb 2027\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/rds-mysql-5-7-year-3-extended-support-1752-vcpu-exit/
+URL:https://botbotbotbotbotboo.github.io/guides/rds-mysql-5-7-year-3-extended-support-1752-vcpu-exit/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-elasticache-redis-4-5-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+SUMMARY:[AWS] AWS ElastiCache Redis 4.x & 5.x +80% Extended Support Active
+DESCRIPTION:Provider: AWS\nImpact: +80% surcharge per node-hour; migrate to Valkey 8 for net -55% delta vs ES\nFree CI Action: BotBotBotBotBotBoo/elasticache-valkey-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/elasticache-redis-4-5-extended-support-pricing-terraform/
+URL:https://botbotbotbotbotboo.github.io/guides/elasticache-redis-4-5-extended-support-pricing-terraform/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-rds-mysql-8-0-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+SUMMARY:[AWS] AWS RDS MySQL 8.0 Extended Support Billing Active
+DESCRIPTION:Provider: AWS\nImpact: $0.10/vCPU-hr ($876/vCPU/yr, Multi-AZ 2x, 0% RI discount)\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/
+URL:https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-opensearch-2x-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:[AWS] AWS OpenSearch 1.3 & 2.x Extended Support Active
+DESCRIPTION:Provider: AWS\nImpact: Extended Support surcharge per node-hour on legacy OpenSearch domains\nFree CI Action: BotBotBotBotBotBoo/elasticache-valkey-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/
+URL:https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/
+END:VEVENT
+BEGIN:VEVENT
+UID:azure-pg-13-14-eol@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:[Azure] Azure PostgreSQL Flexible Server 13/14 Retirement Window
+DESCRIPTION:Provider: Azure\nImpact: Legacy major versions lose community security fixes and trigger paid support\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/azure-postgresql-flexible-server-13-14-eol-extended-support/
+URL:https://botbotbotbotbotboo.github.io/guides/azure-postgresql-flexible-server-13-14-eol-extended-support/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-rds-aurora-mysql-2-3@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:[AWS] AWS Aurora MySQL 2 / 3.04 Extended Support Billing Active
+DESCRIPTION:Provider: AWS\nImpact: Per-vCPU Extended Support applies to both writer and reader instances\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/rds-aurora-mysql-2-3-extended-support-terraform-upgrade/
+URL:https://botbotbotbotbotboo.github.io/guides/rds-aurora-mysql-2-3-extended-support-terraform-upgrade/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-eks-1-34-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:[AWS] AWS EKS 1.34 Entered 6x Extended Support ($438/mo/cluster)
+DESCRIPTION:Provider: AWS\nImpact: $0.60/hr ($438/mo) vs $0.10/hr ($73/mo) = +$4,380/yr per cluster\nFree CI Action: BotBotBotBotBotBoo/eks-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/
+URL:https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/
+END:VEVENT
+BEGIN:VEVENT
+UID:gcp-cloud-sql-mysql-8-0-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:[Google Cloud] Google Cloud SQL MySQL 8.0 Paid Extended Support Starts
+DESCRIPTION:Provider: Google Cloud\nImpact: Per-vCPU/hr Extended Support billing begins (REGIONAL HA = 2x vCPUs)\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/
+URL:https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:shopify-expiring-offline-tokens@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:[Shopify] Shopify Expiring Offline OAuth Access Tokens Enforcement
+DESCRIPTION:Provider: Shopify\nImpact: Legacy non-refreshing offline tokens risk 401/403 API outages\nFree CI Action: BotBotBotBotBotBoo/shopify-scripttag-migrator@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/shopify-jan-1-2027-expiring-offline-oauth-tokens-403/
+URL:https://botbotbotbotbotboo.github.io/guides/shopify-jan-1-2027-expiring-offline-oauth-tokens-403/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-bedrock-claude-opus-4-1-eol@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:[AWS Bedrock] Amazon Bedrock Claude Opus 4.1 EOL & Sonnet 4.5 Extended Pricing
+DESCRIPTION:Provider: AWS Bedrock\nImpact: Hard API failure on opus-4-1; silent Extended Access surcharge on sonnet-4-5\nFree CI Action: BotBotBotBotBotBoo/llm-deprecation-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-opus-4-1-jan-8-2027-eol-fix/
+URL:https://botbotbotbotbotboo.github.io/guides/amazon-bedrock-claude-opus-4-1-jan-8-2027-eol-fix/
+END:VEVENT
+BEGIN:VEVENT
+UID:openai-gpt-4o-4-1-cutoff@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:[OpenAI] OpenAI Legacy GPT-4o / GPT-4.1 Snapshot Deprecation Window
+DESCRIPTION:Provider: OpenAI\nImpact: Deprecated snapshots return 404 model_not_found in production\nFree CI Action: BotBotBotBotBotBoo/llm-deprecation-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/
+URL:https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-elasticache-redis-6-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:[AWS] AWS ElastiCache Redis 6.x Enters +80% Extended Support
+DESCRIPTION:Provider: AWS\nImpact: +80% surcharge vs switching in-place to Valkey 8 (-20% node / -33% serverless)\nFree CI Action: BotBotBotBotBotBoo/elasticache-valkey-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/
+URL:https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/
+END:VEVENT
+BEGIN:VEVENT
+UID:gcp-cloud-sql-postgres-11-12-doubling@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:[Google Cloud] Google Cloud SQL PostgreSQL 11 & 12 Extended Support Rate Doubling
+DESCRIPTION:Provider: Google Cloud\nImpact: Extended Support per-vCPU surcharge doubles on REGIONAL HA & standalone instances\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-postgres-11-12-feb-2027-rate-doubling/
+URL:https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-postgres-11-12-feb-2027-rate-doubling/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-bedrock-claude-opus-4-5-extended@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:[AWS Bedrock] Amazon Bedrock Claude Opus 4.5 Extended Access Pricing Begins
+DESCRIPTION:Provider: AWS Bedrock\nImpact: Automatic Bedrock Extended Access pricing markup on unmigrated model IDs\nFree CI Action: BotBotBotBotBotBoo/llm-deprecation-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/
+URL:https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-rds-postgres-12-year3-doubling@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:[AWS] AWS RDS PostgreSQL 12 Enters Year 3 Rate Doubling ($1,752/vCPU/yr)
+DESCRIPTION:Provider: AWS\nImpact: $0.20/vCPU-hr ($1,752/vCPU/yr, Multi-AZ 2x = $3,504 per provisioned vCPU)\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/rds-postgresql-12-year-3-1752-vcpu-doubling-2027/
+URL:https://botbotbotbotbotboo.github.io/guides/rds-postgresql-12-year-3-1752-vcpu-doubling-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-rds-postgres-14-es@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:[AWS] AWS RDS PostgreSQL 14 Enters Paid Extended Support ($876/vCPU/yr)
+DESCRIPTION:Provider: AWS\nImpact: $0.10/vCPU-hr ($876/vCPU/yr) across primary + Multi-AZ standby nodes\nFree CI Action: BotBotBotBotBotBoo/rds-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/
+URL:https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/
+END:VEVENT
+BEGIN:VEVENT
+UID:shopify-scripttag-removal@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:[Shopify] Shopify ScriptTag API & Legacy Storefront Script Removal
+DESCRIPTION:Provider: Shopify\nImpact: Legacy ScriptTag tracking/widgets stop rendering; migrate to Web Pixels & App Embeds\nFree CI Action: BotBotBotBotBotBoo/shopify-scripttag-migrator@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/shopify-march-1-2027-scripttag-removal-app-embed-migrator/
+URL:https://botbotbotbotbotboo.github.io/guides/shopify-march-1-2027-scripttag-removal-app-embed-migrator/
+END:VEVENT
+BEGIN:VEVENT
+UID:cab-sc-081-100day-tls@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:[CA/B Forum] CA/B Forum SC-081 100-Day Maximum Public TLS Certificate Lifetime
+DESCRIPTION:Provider: CA/B Forum\nImpact: Public TLS certs capped at 100 days; static renewBefore durations break cert-manager\nFree CI Action: BotBotBotBotBotBoo/tls-100day-mtls-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/
+URL:https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/
+END:VEVENT
+BEGIN:VEVENT
+UID:chrome-clientauth-eku-removal@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:[Chrome / Public CAs] Public CA clientAuth EKU Removal (Chrome Root Program / DigiCert / Sectigo)
+DESCRIPTION:Provider: Chrome / Public CAs\nImpact: mTLS pipelines using public TLS certs fail with SSL_ERROR_INADEQUATE_CERT_TYPE\nFree CI Action: BotBotBotBotBotBoo/tls-100day-mtls-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/
+URL:https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-eks-1-35-eos@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:[AWS] AWS EKS 1.35 End of Standard Support -> 6x Extended Support ($438/mo)
+DESCRIPTION:Provider: AWS\nImpact: Unupgraded EKS 1.35 clusters jump from $73/mo to $438/mo automatically\nFree CI Action: BotBotBotBotBotBoo/eks-extended-support-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/eks-1-35-standard-support-march-2027-upgrade-checklist/
+URL:https://botbotbotbotbotboo.github.io/guides/eks-1-35-standard-support-march-2027-upgrade-checklist/
+END:VEVENT
+BEGIN:VEVENT
+UID:atlassian-opsgenie-shutdown@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:[Atlassian] Atlassian Opsgenie Full Product Shutdown & Terraform Provider EOL
+DESCRIPTION:Provider: Atlassian\nImpact: Complete Opsgenie termination; migrate Terraform opsgenie_* to JSM / PagerDuty\nFree CI Action: BotBotBotBotBotBoo/shiftops@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/atlassian-opsgenie-april-5-2027-terraform-imports-tf/
+URL:https://botbotbotbotbotboo.github.io/guides/atlassian-opsgenie-april-5-2027-terraform-imports-tf/
+END:VEVENT
+BEGIN:VEVENT
+UID:cab-sc-081-47day-tls@botbotbotbotbotboo.github.io
+DTSTAMP:20261207T060000Z
+DTSTART;VALUE=DATE:20290315
+DTEND;VALUE=DATE:20290316
+SUMMARY:[CA/B Forum] CA/B Forum SC-081 47-Day Maximum Public TLS Certificate Lifetime
+DESCRIPTION:Provider: CA/B Forum\nImpact: Final phase of SC-081 (200d -> 100d -> 47d); mandatory full ACME automation\nFree CI Action: BotBotBotBotBotBoo/tls-100day-mtls-guard@v1\nGuide: https://botbotbotbotbotboo.github.io/guides/cab-sc-081-200-day-to-100-day-to-47-day-tls-roadmap/
+URL:https://botbotbotbotbotboo.github.io/guides/cab-sc-081-200-day-to-100-day-to-47-day-tls-roadmap/
+END:VEVENT
+END:VCALENDAR
