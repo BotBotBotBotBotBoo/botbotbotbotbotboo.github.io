@@ -1,0 +1,31 @@
+{
+  "host": "botbotbotbotbotboo.github.io",
+  "key": "7f4e9c2a8b1d6e0f3a5c9e2b4d8f1a6c",
+  "keyLocation": "https://botbotbotbotbotboo.github.io/7f4e9c2a8b1d6e0f3a5c9e2b4d8f1a6c.txt",
+  "urlList": [
+    "https://botbotbotbotbotboo.github.io/",
+    "https://botbotbotbotbotboo.github.io/shiftops/",
+    "https://botbotbotbotbotboo.github.io/eks-extended-support-guard/",
+    "https://botbotbotbotbotboo.github.io/rds-extended-support-guard/",
+    "https://botbotbotbotbotboo.github.io/elasticache-valkey-guard/",
+    "https://botbotbotbotbotboo.github.io/tls-100day-mtls-guard/",
+    "https://botbotbotbotbotboo.github.io/llm-deprecation-guard/",
+    "https://botbotbotbotbotboo.github.io/shopify-scripttag-migrator/",
+    "https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/",
+    "https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/",
+    "https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/",
+    "https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/",
+    "https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/",
+    "https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/",
+    "https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/",
+    "https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/",
+    "https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/",
+    "https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/",
+    "https://botbotbotbotbotboo.github.io/guides/shopify-march-1-2027-scripttag-removal-app-embed-migrator/",
+    "https://botbotbotbotbotboo.github.io/guides/shopify-jan-1-2027-expiring-offline-oauth-tokens-403/",
+    "https://botbotbotbotbotboo.github.io/guides/atlassian-opsgenie-april-5-2027-terraform-imports-tf/",
+    "https://botbotbotbotbotboo.github.io/guides/aws-extended-support-complete-2027-pricing-cheat-sheet/",
+    "https://botbotbotbotbotboo.github.io/guides/sentry-2026-208-percent-price-hike-glitchtip-bugsink/",
+    "https://botbotbotbotbotboo.github.io/guides/air-gapped-2027-mcp-server-github-action-all-in-one/"
+  ]
+}

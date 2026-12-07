@@ -1,0 +1,128 @@
+# ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support & Breaking-Cutoff Portal
+- Root Portal: https://botbotbotbotbotboo.github.io/
+- Unified MCP Server v2.0.0 (10 Tools) & All-in-One Action: https://github.com/BotBotBotBotBotBoo/shiftops-mcp
+
+## Live Air-Gapped Tools & Marketplace Actions
+- ShiftOps Hub: https://botbotbotbotbotboo.github.io/shiftops/ (Marketplace: https://github.com/marketplace/actions/shiftops-opsgenie-terraform-eol-auditor)
+- EKSGuard (K8s 6x Tax): https://botbotbotbotbotboo.github.io/eks-extended-support-guard/ (Marketplace: https://github.com/marketplace/actions/eksguard-k8s-6x-extended-support-tax-auditor)
+- RDSGuard (RDS vCPU Tax): https://botbotbotbotbotboo.github.io/rds-extended-support-guard/ (Marketplace: https://github.com/marketplace/actions/rdsguard-rds-aurora-extended-support-tax-auditor)
+- ValkeyShift (+80% Redis / -20% Valkey): https://botbotbotbotbotboo.github.io/elasticache-valkey-guard/ (Marketplace: https://github.com/marketplace/actions/valkeyshift-elasticache-80-tax-valkey-auditor)
+- CertShift (100-Day TLS & mTLS): https://botbotbotbotbotboo.github.io/tls-100day-mtls-guard/ (Marketplace: https://github.com/marketplace/actions/certshift-sc-081-100-day-tls-mtls-eku-auditor)
+- ModelShift (OpenAI & Claude EOL): https://botbotbotbotbotboo.github.io/llm-deprecation-guard/ (Marketplace: https://github.com/marketplace/actions/modelshift-llm-api-deprecation-guard-gpt-4o-4-1-claude-4-5)
+- ShopifyShift (2027 ScriptTags & Tokens): https://botbotbotbotbotboo.github.io/shopify-scripttag-migrator/ (Marketplace: https://github.com/marketplace/actions/shopifyshift-2027-scripttag-expiring-token-auditor)
+
+## 2026-2027 Technical Guides
+- AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix: https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/
+- AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost & Blue/Green Fix: https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/
+- PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr): https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/
+- Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist: https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/
+- AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost): https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/
+- AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide: https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/
+- Chrome, DigiCert & Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages: https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/
+- CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore & DNS-01 Storms: https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/
+- OpenAI GPT-4o & GPT-4.1 Shutdown (January 14, 2027): Offline Scanner & gpt-6-luna Parameter Trap Guide: https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/
+- Anthropic Claude Opus 4.5 (Jan 22, 2027) & Amazon Bedrock Claude 4.1/4.5 (Jan 8, 2027) Retirement Guide: https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/
+- Shopify ScriptTag Storefront Removal (March 1, 2027): Parse asyncLoad HTML & Migrate to App Embeds / Web Pixels: https://botbotbotbotbotboo.github.io/guides/shopify-march-1-2027-scripttag-removal-app-embed-migrator/
+- Shopify Expiring Offline OAuth Access Tokens (Jan 1 / Apr 1, 2027 HTTP 403): Rotation Migration Guide: https://botbotbotbotbotboo.github.io/guides/shopify-jan-1-2027-expiring-offline-oauth-tokens-403/
+- Atlassian Opsgenie Full Shutdown (April 5, 2027): Convert terraform.tfstate to atlassian-operations_* imports.tf: https://botbotbotbotbotboo.github.io/guides/atlassian-opsgenie-april-5-2027-terraform-imports-tf/
+- AWS Extended Support Complete 2027 Pricing Cheat Sheet: EKS, RDS, Aurora, ElastiCache & OpenSearch: https://botbotbotbotbotboo.github.io/guides/aws-extended-support-complete-2027-pricing-cheat-sheet/
+- Sentry 2026 +208% Pricing Escape Guide: 3-Year TCO Calculator & GlitchTip / Bugsink Self-Hosted Kit: https://botbotbotbotbotboo.github.io/guides/sentry-2026-208-percent-price-hike-glitchtip-bugsink/
+- ShiftOps MCP v2.0.0: One Air-Gapped 10-Tool MCP Server & GitHub Action for Every 2027 Cloud Cutoff: https://botbotbotbotbotboo.github.io/guides/air-gapped-2027-mcp-server-github-action-all-in-one/
+
+## Full Technical Summaries
+
+### AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix
+URL: https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/
+Cutoff: Active Since 2026-12-02 (EKS 1.34) · EKS 1.35 Ends 2027-03-27
+AWS EKS 1.34 left standard support on December 2, 2026. Every cluster still on 1.34, 1.33, or 1.32 is billed $0.60/hr ($438/month) instead of $0.10/hr ($73/month) — a silent +$4,380/year surcharge per cluster because Terraform defaults to upgrade_policy.support_type = EXTENDED.
+
+
+### AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost & Blue/Green Fix
+URL: https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/
+Cutoff: Active Since 2026-08-01 (MySQL 8.0) · MySQL 5.7 at Year 3 ($1,752/vCPU/yr)
+RDS for MySQL 8.0 ended standard support on July 31, 2026. Since August 1, 2026, AWS automatically bills $0.10/vCPU-hour ($876/vCPU/year) on top of normal instance costs — including Multi-AZ standbys, with zero Reserved Instance or Savings Plan discount. One Multi-AZ db.r6g.4xlarge (32 billed vCPUs) burns $28,032/year extra.
+
+
+### PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)
+URL: https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/
+Cutoff: 2027-02-28 (PG 14 Standard End) · 2027-03-01 (PG 12 Doubles to $0.20/vCPU-hr)
+March 1, 2027 is a double billing cliff for PostgreSQL fleets on AWS: PostgreSQL 14 enters Year-1 Extended Support ($0.10/vCPU-hr = $876/vCPU/yr), while PostgreSQL 12 doubles into Year-3 ($0.20/vCPU-hr = $1,752/vCPU/yr). Warning: toggling engine_lifecycle_support = disabled in Terraform on an already-enrolled instance silently fails (terraform-provider-aws #44552/#51081).
+
+
+### Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist
+URL: https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/
+Cutoff: 2027-01-01 (Cloud SQL MySQL 8.0) · 2027-02-01 (Azure MySQL 8.0 & PG 14)
+Following AWS RDS (August 1, 2026), Google Cloud SQL starts paid Extended Support for MySQL 8.0 on January 1, 2027, followed by Azure on February 1, 2027. Upgrading to MySQL 8.4 LTS eliminates Extended Support surcharges across AWS, GCP, and Azure simultaneously.
+
+
+### AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)
+URL: https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/
+Cutoff: 2027-02-01 (Redis OSS 6 +80% Surcharge) · Redis 4/5 Active Now
+Redis OSS 4 & 5 on ElastiCache already pay +80% on top of On-Demand node prices (with zero Reserved Node discount). Redis OSS 6 joins them on February 1, 2027. Switching in-place to ElastiCache for Valkey 8 keeps your endpoints and Reserved Nodes while immediately cutting node costs by 20% (33% on Serverless).
+
+
+### AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide
+URL: https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/
+Cutoff: Active Since 2026-11-07 (+100% / 2x Instance Cost)
+On November 7, 2026, AWS OpenSearch Service replaced its small flat legacy fee with a +100% Extended Support surcharge (doubling the instance price) on Elasticsearch 1.5-7.8 (except 5.6) and OpenSearch 1.0-1.2 / 2.3-2.9.
+
+
+### Chrome, DigiCert & Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages
+URL: https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/
+Cutoff: 2027-02-10 (Sectigo) · 2027-03-01 (DigiCert) · 2027-03-15 (Chrome Policy v1.8)
+Public Certificate Authorities are removing the clientAuth Extended Key Usage (EKU) from all public TLS leaf certificates. Existing certs work until they expire, causing silent production mTLS outages across B2B webhooks, payment APIs, VPNs, NGINX (ssl_verify_client), and Envoy on routine renewal.
+
+
+### CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore & DNS-01 Storms
+URL: https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/
+Cutoff: 2027-03-15 (100-Day Max Validity) · 2029-03-15 (47-Day / 10-Day DCV)
+Hardcoded cert-manager renewBefore values (e.g., 720h or 1440h) break as CAs shrink lifetimes to 100 days (March 15, 2027) and 47 days (March 15, 2029). Worse, GitOps fleets syncing hundreds of certificates simultaneously trigger synchronized Route 53/Cloudflare DNS-01 throttling storms unless you apply deterministic renewBeforePercentage jitter (30-36%).
+
+
+### OpenAI GPT-4o & GPT-4.1 Shutdown (January 14, 2027): Offline Scanner & gpt-6-luna Parameter Trap Guide
+URL: https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/
+Cutoff: 2027-01-14 (OpenAI gpt-4o / gpt-4.1 / ft:* Shutdown)
+OpenAI retires gpt-4o, gpt-4.1, and fine-tuned ft:* models on January 14, 2027. Blind find-and-replace upgrades to gpt-6-luna trigger HTTP 400 errors on legacy temperature, top_p, max_tokens, and legacy function_call/tools schemas.
+
+
+### Anthropic Claude Opus 4.5 (Jan 22, 2027) & Amazon Bedrock Claude 4.1/4.5 (Jan 8, 2027) Retirement Guide
+URL: https://botbotbotbotbotboo.github.io/guides/anthropic-claude-opus-4-5-bedrock-jan-2027-retirement/
+Cutoff: 2027-01-08 (Bedrock Opus 4.1 EOL / Sonnet 4.5 Extended) · 2027-01-22 (Claude Opus 4.5)
+Claude Sonnet 4.5 retired on Anthropic API & Vertex AI on Nov 30, 2026; Claude Opus 4.5 shuts down on January 22, 2027 (returning HTTP 404). On Amazon Bedrock, anthropic.claude-opus-4-1-20250805-v1:0 hits EOL and Sonnet 4.5 enters higher-priced extended access on January 8, 2027.
+
+
+### Shopify ScriptTag Storefront Removal (March 1, 2027): Parse asyncLoad HTML & Migrate to App Embeds / Web Pixels
+URL: https://botbotbotbotbotboo.github.io/guides/shopify-march-1-2027-scripttag-removal-app-embed-migrator/
+Cutoff: 2027-03-01 (All Storefront ScriptTags Stop Executing)
+Shopify blocked ScriptTag creation on October 1, 2026 and stops injecting all existing ScriptTags into merchant storefronts on March 1, 2027. Analytics scripts must move to Web Pixel Extensions; storefront widgets must move to Theme App Extension App Embed Blocks.
+
+
+### Shopify Expiring Offline OAuth Access Tokens (Jan 1 / Apr 1, 2027 HTTP 403): Rotation Migration Guide
+URL: https://botbotbotbotbotboo.github.io/guides/shopify-jan-1-2027-expiring-offline-oauth-tokens-403/
+Cutoff: 2027-01-01 (Expiring Token Mandate) · 2027-04-01 (HTTP 403 Rejection)
+Public Shopify apps must adopt expiring offline access tokens (expiring=1) with refresh_token rotation by January 1, 2027. Legacy non-expiring offline tokens return HTTP 403 starting April 1, 2027.
+
+
+### Atlassian Opsgenie Full Shutdown (April 5, 2027): Convert terraform.tfstate to atlassian-operations_* imports.tf
+URL: https://botbotbotbotbotboo.github.io/guides/atlassian-opsgenie-april-5-2027-terraform-imports-tf/
+Cutoff: 2027-04-05 (Atlassian Opsgenie Complete Shutdown)
+Atlassian permanently shuts down Opsgenie on April 5, 2027. OpsShift parses your local terraform.tfstate purely in browser memory (CSP default-src 'none') and generates Terraform 1.5+ imports.tf blocks for all 16 official atlassian-operations_* resources while flagging JSM tier traps.
+
+
+### AWS Extended Support Complete 2027 Pricing Cheat Sheet: EKS, RDS, Aurora, ElastiCache & OpenSearch
+URL: https://botbotbotbotbotboo.github.io/guides/aws-extended-support-complete-2027-pricing-cheat-sheet/
+Cutoff: Active Right Now Across EKS 1.34, RDS MySQL 8.0/PG 11-13, ElastiCache 4/5 & OpenSearch
+AWS Extended Support has become the #1 silent cloud bill leak of 2026-2027: EKS charges 6x ($438/mo), RDS/Aurora charges $876-$1,752/vCPU/yr (Multi-AZ 2x, zero RI discount), ElastiCache adds +80%/+160% (Redis 6 starts Feb 1, 2027), and OpenSearch doubled (+100%) on Nov 7, 2026.
+
+
+### Sentry 2026 +208% Pricing Escape Guide: 3-Year TCO Calculator & GlitchTip / Bugsink Self-Hosted Kit
+URL: https://botbotbotbotbotboo.github.io/guides/sentry-2026-208-percent-price-hike-glitchtip-bugsink/
+Cutoff: Active 2026-2027 SaaS Pricing Renewal Shock
+SentryShift models your 3-year error-tracking spend offline, generates cryptographically random GlitchTip and Bugsink docker-compose stacks via local Web Crypto API, and audits Sentry.init() SDK flags before switching DSNs.
+
+
+### ShiftOps MCP v2.0.0: One Air-Gapped 10-Tool MCP Server & GitHub Action for Every 2027 Cloud Cutoff
+URL: https://botbotbotbotbotboo.github.io/guides/air-gapped-2027-mcp-server-github-action-all-in-one/
+Cutoff: All 7 Major 2026-2027 Cutoffs & Surcharges Unified
+ShiftOps MCP v2.0.0 runs purely on Python 3 stdlib with zero pip install and zero outbound network calls. Register one stdio MCP server in Claude Code or Cursor — or drop one line into GitHub Actions — to audit all 7 2027 financial & outage risks simultaneously.
+

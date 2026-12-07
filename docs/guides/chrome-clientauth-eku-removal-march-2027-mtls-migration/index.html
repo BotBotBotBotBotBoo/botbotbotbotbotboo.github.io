@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-ancestors 'none';">
+  <title>Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages | ShiftOps</title>
+  <meta name="description" content="Sectigo (Feb 10), DigiCert (Mar 1), and Chrome Root Program v1.8 (Mar 15, 2027) ban clientAuth EKU on public TLS certificates. Audit cert-manager, NGINX, and Envoy mTLS configs offline.">
+  <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When do DigiCert and Sectigo remove clientAuth EKU from public TLS certificates?","acceptedAnswer":{"@type":"Answer","text":"Sectigo stops issuing public TLS certs with clientAuth on February 10, 2027; DigiCert follows on March 1, 2027; Chrome Root Program enforces serverAuth-only globally on March 15, 2027."}},{"@type":"Question","name":"Does clientAuth EKU removal affect standard HTTPS websites?","acceptedAnswer":{"@type":"Answer","text":"No. Standard browser-to-server HTTPS uses serverAuth EKU. Only mutual TLS (mTLS), B2B API client authentication, VPNs, and machine-to-machine systems relying on public TLS certs for client identity break."}}]}</script>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --danger: #f87171;
+      --warn: #fbbf24; --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.62; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--warn); margin-right: 6px; margin-bottom: 8px; }
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,0.4); }
+    h1 { margin: 8px 0 12px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 26px 0 10px; font-size: 20px; }
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 860px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0 28px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    pre { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; color: #cfe8ff; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .btn { display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); text-decoration: none; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.green { background: #059669; border-color: #34d399; color: #fff; }
+    .btn.gold { background: #b45309; border-color: #fbbf24; color: #fff; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .faq { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .faq span { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">Engineering Guides</a> &rsaquo; TLS &amp; PKI Security</span>
+      <span><a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a> &middot; <a href="https://botbotbotbotbotboo.github.io/shiftops/">Suite Hub</a></span>
+    </div>
+
+    <div>
+      <span class="badge">2027-02-10 (Sectigo) · 2027-03-01 (DigiCert) · 2027-03-15 (Chrome Policy v1.8)</span>
+      <span class="badge ok">100% Air-Gapped &middot; Zero Cloud Credentials</span>
+    </div>
+    <h1>Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages</h1>
+    <p class="lead">Public Certificate Authorities are removing the clientAuth Extended Key Usage (EKU) from all public TLS leaf certificates. Existing certs work until they expire, causing silent production mTLS outages across B2B webhooks, payment APIs, VPNs, NGINX (ssl_verify_client), and Envoy on routine renewal.</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="https://botbotbotbotbotboo.github.io/tls-100day-mtls-guard/">Open Air-Gapped clientAuth &amp; mTLS Auditor &rarr;</a>
+      <a class="btn green" href="https://buy.polar.sh/polar_cl_OLUN2owze5Ns89m0Aso4IZ5C0yoMAt3EARye41mRrFS" target="_blank" rel="noopener">Get CertShift Pro CLI ($29)</a>
+      <a class="btn gold" href="https://buy.polar.sh/polar_cl_RxlwymhWcuNVPvUFFPl3j3KDgv4YbfYjD0fkq1h46jU" target="_blank" rel="noopener">Or Get All-7 Ultimate Suite ($199)</a>
+    </div>
+
+    <h2>Provision Private PKI for mTLS Before Public CAs Drop clientAuth</h2>
+    <pre>resource &quot;aws_acmpca_certificate_authority&quot; &quot;mtls_clients&quot; {
+  type = &quot;ROOT&quot;
+  certificate_authority_configuration {
+    key_algorithm     = &quot;EC_prime256v1&quot;
+    signing_algorithm = &quot;SHA256WITHECDSA&quot;
+    subject { common_name = &quot;Internal mTLS Client CA&quot; }
+  }
+}</pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq"><strong>When do DigiCert and Sectigo remove clientAuth EKU from public TLS certificates?</strong><span>Sectigo stops issuing public TLS certs with clientAuth on February 10, 2027; DigiCert follows on March 1, 2027; Chrome Root Program enforces serverAuth-only globally on March 15, 2027.</span></div>
+    <div class="faq"><strong>Does clientAuth EKU removal affect standard HTTPS websites?</strong><span>No. Standard browser-to-server HTTPS uses serverAuth EKU. Only mutual TLS (mTLS), B2B API client authentication, VPNs, and machine-to-machine systems relying on public TLS certs for client identity break.</span></div>
+
+    <h2>More 2027 FinOps &amp; Cutoff Migration Guides</h2>
+    <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/">Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/">AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/">AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/">CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore &amp; DNS-01 Storms</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/">OpenAI GPT-4o &amp; GPT-4.1 Shutdown (January 14, 2027): Offline Scanner &amp; gpt-6-luna Parameter
+    </ul>
+
+    <footer>
+      <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+    </footer>
+  </div>
+</body>
+</html>

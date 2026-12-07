@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; frame-ancestors 'none';">
+  <title>AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost) | ShiftOps</title>
+  <meta name="description" content="Avoid the +80% (+160% Year 3) AWS ElastiCache Extended Support tax starting February 1, 2027 for Redis OSS 6 and cut node costs 20% immediately by switching in-place to Valkey 8 in Terraform.">
+  <link rel="canonical" href="https://botbotbotbotbotboo.github.io/guides/elasticache-redis-6-extended-support-feb-2027-valkey/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much cheaper is AWS ElastiCache for Valkey than Redis OSS?","acceptedAnswer":{"@type":"Answer","text":"Valkey is 20% cheaper per node and 33% cheaper on Serverless than standard Redis OSS \u2014 and saves $13,470+/year on a 3-node cache.r7g.xlarge compared to Redis 6 Extended Support."}},{"@type":"Question","name":"Can I roll back an in-place Redis to Valkey migration?","acceptedAnswer":{"@type":"Answer","text":"No. In-place engine conversion from Redis OSS to Valkey is one-way; always create a manual ElastiCache snapshot before applying."}}]}</script>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --panel-2: #182032; --border: #26324a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --danger: #f87171;
+      --warn: #fbbf24; --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.62; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--warn); margin-right: 6px; margin-bottom: 8px; }
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,0.4); }
+    h1 { margin: 8px 0 12px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 26px 0 10px; font-size: 20px; }
+    .lead { color: var(--muted); font-size: 15.5px; max-width: 860px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 16px 0 28px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    pre { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; color: #cfe8ff; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .btn { display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); text-decoration: none; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.green { background: #059669; border-color: #34d399; color: #fff; }
+    .btn.gold { background: #b45309; border-color: #fbbf24; color: #fff; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .faq { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .faq strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .faq span { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <span><a href="https://botbotbotbotbotboo.github.io/">ShiftOps 2027 Master Portal</a> &rsaquo; <a href="https://botbotbotbotbotboo.github.io/#guides">Engineering Guides</a> &rsaquo; AWS ElastiCache FinOps</span>
+      <span><a href="https://github.com/BotBotBotBotBotBoo/shiftops-mcp">10-Tool MCP v2</a> &middot; <a href="https://botbotbotbotbotboo.github.io/shiftops/">Suite Hub</a></span>
+    </div>
+
+    <div>
+      <span class="badge">2027-02-01 (Redis OSS 6 +80% Surcharge) · Redis 4/5 Active Now</span>
+      <span class="badge ok">100% Air-Gapped &middot; Zero Cloud Credentials</span>
+    </div>
+    <h1>AWS ElastiCache Redis OSS 6 Enters +80% Extended Support on Feb 1, 2027: Switch to Valkey 8 (-20% Cost)</h1>
+    <p class="lead">Redis OSS 4 &amp; 5 on ElastiCache already pay +80% on top of On-Demand node prices (with zero Reserved Node discount). Redis OSS 6 joins them on February 1, 2027. Switching in-place to ElastiCache for Valkey 8 keeps your endpoints and Reserved Nodes while immediately cutting node costs by 20% (33% on Serverless).</p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="https://botbotbotbotbotboo.github.io/elasticache-valkey-guard/">Open Air-Gapped Redis -&gt; Valkey Savings Calculator &rarr;</a>
+      <a class="btn green" href="https://buy.polar.sh/polar_cl_YMyLnJSkIpuyuHcVgBjj1uNyZIjjzXcCqWY4V0z3GIr" target="_blank" rel="noopener">Get ValkeyShift Pro CLI ($29)</a>
+      <a class="btn gold" href="https://buy.polar.sh/polar_cl_E1MRknWo7DtQwd2ul0OIHPgqJmCQLeS0rqH0V1l7o0X" target="_blank" rel="noopener">Or Get AWS FinOps Trifecta Bundle ($69 — EKS + RDS + Valkey)</a>
+    </div>
+
+    <h2>In-Place Terraform Redis -&gt; Valkey 8 Cutover (Avoids provider-aws #44632 Drift)</h2>
+    <pre>resource &quot;aws_elasticache_parameter_group&quot; &quot;valkey8&quot; {
+  name   = &quot;app-cache-valkey8&quot;
+  family = &quot;valkey8&quot;
+  lifecycle { create_before_destroy = true }
+}
+
+resource &quot;aws_elasticache_replication_group&quot; &quot;cache&quot; {
+  engine               = &quot;valkey&quot;
+  engine_version       = &quot;8.0&quot;
+  parameter_group_name = aws_elasticache_parameter_group.valkey8.name
+  apply_immediately    = true
+}</pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq"><strong>How much cheaper is AWS ElastiCache for Valkey than Redis OSS?</strong><span>Valkey is 20% cheaper per node and 33% cheaper on Serverless than standard Redis OSS — and saves $13,470+/year on a 3-node cache.r7g.xlarge compared to Redis 6 Extended Support.</span></div>
+    <div class="faq"><strong>Can I roll back an in-place Redis to Valkey migration?</strong><span>No. In-place engine conversion from Redis OSS to Valkey is one-way; always create a manual ElastiCache snapshot before applying.</span></div>
+
+    <h2>More 2027 FinOps &amp; Cutoff Migration Guides</h2>
+    <ul style="font-size:13.5px; color:var(--muted); line-height:1.8;">
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/eks-1-34-extended-support-438-month-terraform-fix/">AWS EKS 1.34 Entered $438/Month Extended Support (Dec 2, 2026): Terraform STANDARD Opt-In Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-mysql-8-0-extended-support-multi-az-cost-calculator/">AWS RDS MySQL 8.0 Extended Support Billing ($876/vCPU/Yr, Multi-AZ 2x): Exact Cost &amp; Blue/Green Fix</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/rds-postgresql-14-extended-support-march-2027-upgrade/">PostgreSQL 14 RDS Extended Support Starts March 1, 2027 (And PG 12 Doubles to $1,752/vCPU/Yr)</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/google-cloud-sql-mysql-8-0-extended-support-jan-2027/">Google Cloud SQL MySQL 8.0 Paid Extended Support Begins January 1, 2027: Multi-Cloud Upgrade Checklist</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/aws-opensearch-2x-extended-support-nov-2026-audit/">AWS OpenSearch Extended Support Doubled (+100%) on Nov 7, 2026: Terraform Audit Guide</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/chrome-clientauth-eku-removal-march-2027-mtls-migration/">Chrome, DigiCert &amp; Sectigo clientAuth EKU Removal (Feb 10 – Mar 15, 2027): Prevent Silent mTLS Outages</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/cab-sc-081-100-day-tls-cert-manager-renewbeforepercentage/">CA/B Forum SC-081v3 100-Day TLS (March 15, 2027): Fix Hardcoded cert-manager renewBefore &amp; DNS-01 Storms</a></li>
+      <li><a href="https://botbotbotbotbotboo.github.io/guides/openai-gpt-4o-4-1-deprecation-jan-14-2027-codemod/">OpenAI GPT-4o &amp; GPT-4.1 Shutdown (January 14, 2027): Offline Scanner &amp; gpt-6-luna Par
+    </ul>
+
+    <footer>
+      <span>ShiftOps — Air-Gapped 2027 FinOps, Cloud Extended Support &amp; API Migration Tooling.</span>
+      <span><a href="https://botbotbotbotbotboo.github.io/">Home</a> &middot; <a href="https://botbotbotbotbotboo.github.io/llms.txt">llms.txt</a> &middot; <a href="https://botbotbotbotbotboo.github.io/sitemap.xml">sitemap.xml</a></span>
+    </footer>
+  </div>
+</body>
+</html>

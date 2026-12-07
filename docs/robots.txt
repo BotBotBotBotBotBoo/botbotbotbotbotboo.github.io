@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://botbotbotbotbotboo.github.io/sitemap.xml
+Sitemap: https://botbotbotbotbotboo.github.io/sitemap-pages.xml
